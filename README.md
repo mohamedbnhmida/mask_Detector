@@ -1,16 +1,25 @@
-# mask_detector
+<p align="center"><img src="docs/banner.png" alt="Mask Detector" width="100%"></p>
 
-A new Flutter project.
+# Mask Detector
 
-## Getting Started
+Flutter app that detects in real time whether a person is wearing a face mask. Frames from the camera stream are run
+through a TensorFlow Lite image classification model on the device; nothing is sent to a server.
 
-This project is a starting point for a Flutter application.
+## How it works
 
-A few resources to get you started if this is your first Flutter project:
+1. The app loads `assets/model.tflite` and `assets/labels.txt` at start-up.
+2. It opens the camera and starts an image stream.
+3. Each frame is classified and the label is shown live: **You are wearing a mask** or **You don't wear a mask**.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Tech stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Flutter · `camera` · `tflite` (TensorFlow Lite).
+
+## Run
+
+```sh
+flutter pub get
+flutter run   # on a physical Android or iOS device with a camera
+```
+
+The app uses the front camera (`cameras[1]`); change the index in `lib/main.dart` to use another one.
